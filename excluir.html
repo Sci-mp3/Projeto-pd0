@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/bootstrap.css">
+        <style>
+    /* Estilo do fundo fora da página */
+    html {
+      background-color: #e9ecef; 
+    }
+
+    /* Estilo do corpo da página centralizado e com bordas */
+    body {
+      max-width: 960px;          /* Define a largura máxima da página */
+      min-height: 100vh;         /* Garante que ocupe a altura inteira da tela */
+      margin: 0 auto;            /* Centraliza horizontalmente */
+      padding: 20px;             /* Espaço interno para o texto não colar na borda */
+      background-color: #ffffff; /* Fundo branco para a área principal */
+      border: 2px solid #333333; /* Borda em volta de toda a página */
+      box-sizing: border-box;    /* Evita que a borda e o padding estiquem a largura */
+    }
+    </style>
+    <title>Excluir Aluno</title>
+</head>
+<body>
+    <div class="container"> 
+        <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom"> 
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"> 
+                <svg class="bi me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg> 
+                <span class="fs-4">Escola Jacinto Aquinas Costa</span> </a> 
+                <ul class="nav nav-pills"> 
+                    <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Início</a></li> 
+                </ul> 
+        </header> 
+</div>
+    <h1>Excluir Aluno</h1>
+
+    <!--
+        FORMULÁRIO DE EXCLUSÃO (DELETE)
+
+        action="excluir.php" -> AQUI é a chamada do arquivo PHP.
+                                Os dados são enviados para excluir.php.
+
+        method="POST"        -> Envia os dados sem mostrá-los na URL.
+                                (Para apagar dados, sempre prefira POST.)
+    -->
+    <form action="excluir.php" method="POST">
+
+        <!--
+            Só precisamos do ID: ele diz QUAL aluno será apagado.
+            No PHP:  $_POST['id']
+        -->
+        <label for="id">ID do aluno:</label><br>
+        <input type="number" id="id" name="id" min="1" required>
+        <br><br>
+
+        <!--
+            onclick="return confirm(...)" abre uma janela perguntando
+            "Tem certeza?". Se o usuário clicar em Cancelar,
+            o formulário NÃO é enviado.
+        -->
+        <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este aluno?')">
+            Excluir
+        </button>
+
+    </form>
+
+    <br>
+    <a href="index.html">Voltar ao menu</a>
+
+</body>
+</html>
